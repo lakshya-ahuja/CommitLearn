@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommitLearn — Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="logo">Commit<span>Learn</span></div>
+  <nav>
+    <a href="#problem">Problem</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Try the demo</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Design Thinking Project</p>
+  <h1>Commit. Learn. Complete.</h1>
+  <p class="sub">Because you deserve to finish what you start. Accountable, social and rewarding online learning backed by refundable stakes and AI mentorship.</p>
+  <a href="#demo" class="btn">Try the prototype</a>
+</section>
+
+<section id="problem" class="section">
+  <p class="eyebrow">01 / Problem</p>
+  <h2>Why learners quit online courses</h2>
+  <div class="grid4">
+    <div class="card"><b class="big coral">78.1%</b><p>lose interest after starting</p></div>
+    <div class="card"><b class="big coral">68.8%</b><p>struggle with daily consistency</p></div>
+    <div class="card"><b class="big coral">59.4%</b><p>have nobody checking progress</p></div>
+    <div class="card"><b class="big green">93.8%</b><p>are open to a refundable deposit</p></div>
+  </div>
+  <p class="note">Survey of 32 students: 96.9% start online courses, only 3.1% consistently finish.</p>
+</section>
+
+<section id="how" class="section">
+  <p class="eyebrow">02 / How it works</p>
+  <h2>Five steps from pledge to reward</h2>
+  <div class="steps">
+    <div class="card"><span>01</span><h3>Enroll &amp; Pledge</h3><p>Pick a course and put down ₹400–₹1000.</p></div>
+    <div class="card"><span>02</span><h3>Track Activity</h3><p>On-device Chrome extension.</p></div>
+    <div class="card"><span>03</span><h3>Guided Study</h3><p>AI mentor with squads.</p></div>
+    <div class="card"><span>04</span><h3>Verify Mastery</h3><p>Pass the final assessment.</p></div>
+    <div class="card"><span>05</span><h3>Claim Rewards</h3><p>Full refund plus certificate.</p></div>
+  </div>
+</section>
+
+<section id="demo" class="section">
+  <p class="eyebrow">03 / Interactive prototype</p>
+  <h2>Try CommitLearn</h2>
+  <p class="note">Simulated stakes. No real money is used in this demo.</p>
+
+  <div class="demo-grid">
+
+    <!-- Pledge -->
+    <div class="card" id="pledgeCard">
+      <h3>1. Enroll &amp; Pledge</h3>
+      <label for="course">Choose a course</label>
+      <select id="course">
+        <option>Web Development Basics</option>
+        <option>Data Structures &amp; Algorithms</option>
+        <option>UI/UX Design Fundamentals</option>
+        <option>Python for Beginners</option>
+      </select>
+      <label for="stake">Commitment pledge: <b id="stakeOut">₹600</b></label>
+      <input type="range" id="stake" min="400" max="1000" step="100" value="600">
+      <p class="note">100% refundable on verified completion.</p>
+      <button class="btn" id="pledgeBtn">Pledge &amp; Start</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="card hidden" id="dash">
+      <div class="row">
+        <h3 id="dashCourse">Course</h3>
+        <span class="pill" id="stakeTag">₹600 staked</span>
+      </div>
+      <div class="bar"><div id="barFill"></div></div>
+      <p class="note"><span id="pct">0%</span> complete · 🔥 <span id="streak">0</span>-day streak · Deadline in <span id="days">14</span> days</p>
+      <ul id="modules"></ul>
+      <div class="row gap">
+        <button class="btn ghost" id="rescueBtn">🛟 Learning Rescue</button>
+        <button class="btn" id="finalBtn" disabled>Take final assessment</button>
+      </div>
+    </div>
+
+    <!-- Mentor -->
+    <div class="card">
+      <h3>AI Mentor</h3>
+      <div id="chat" class="chat">
+        <div class="msg bot">Hi! I'm your AI mentor. Ask me about your plan, quizzes or deadlines.</div>
+      </div>
+      <div class="row gap">
+        <input id="chatInput" type="text" placeholder="e.g. I'm stuck on a topic">
+        <button class="btn small" id="sendBtn">Send</button>
+      </div>
+    </div>
+
+    <!-- Squad -->
+    <div class="card">
+      <h3>Study Squad Leaderboard</h3>
+      <p class="note">Ranked by modules passed. Stakes stay private.</p>
+      <ol id="board" class="board"></ol>
+    </div>
+
+  </div>
+</section>
+
+<section class="vision">
+  <h2>Turning online learning into a disciplined, rewarding journey</h2>
+  <p>Rewarding genuine mastery over passive watch time.</p>
+  <small>CommitLearn — Presented by Lakshya Ahuja</small>
+</section>
+
+<!-- Assessment modal -->
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <div id="quizArea"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
